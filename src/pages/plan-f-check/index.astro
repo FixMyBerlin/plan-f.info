@@ -1,10 +1,11 @@
 ---
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline'
+
+import { Link } from '~/components/core/links'
 import { Content, Hero } from '~/components/Layout'
 import { LinkButtonWithArrowBlack } from '~/components/Layout/LinkButtonWithArrowBlack'
 import { Section } from '~/components/Layout/Section'
 import { H2, H3, P } from '~/components/Text'
-import { Link } from '~/components/core/links'
 import Layout from '~/layouts/Layout.astro'
 
 const title = 'Plan F Check'
@@ -14,22 +15,22 @@ const title = 'Plan F Check'
   <Hero bgColor="bg-green-500" title={title} />
   <Section className="mb-10">
     <Content>
-      <h1 class="font-mono pt-8 md:pt-16 text-3xl md:text-4xl mb-5 md:mb-10">
+      <h1 class="mb-5 pt-8 font-mono text-3xl md:mb-10 md:pt-16 md:text-4xl">
         Willkommen beim Plan F Check
       </h1>
       <P>
-        Herzlich willkommen beim Plan F Check! Der Plan F Check ist eine Selbstevaluation des
-        Status quo der Radverkehrsförderung in Ihrer Kommune. Um den Plan F Check durchzuführen,
-        müssen Sie 21 Fragen zum Radverkehr in Ihrer Kommune beantworten. Für die Bearbeitung
-        benötigen Sie durchschnittlich fünf Minuten. Im Anschluss erhalten Sie passgenaue
-        Handlungsempfehlungen, was Sie in Ihrer Kommune gezielt zur Förderung des Radverkehrs tun
-        können.
+        Herzlich willkommen beim Plan F Check! Der Plan F Check ist eine Selbstevaluation des Status
+        quo der Radverkehrsförderung in Ihrer Kommune. Um den Plan F Check durchzuführen, müssen Sie
+        21 Fragen zum Radverkehr in Ihrer Kommune beantworten. Für die Bearbeitung benötigen Sie
+        durchschnittlich fünf Minuten. Im Anschluss erhalten Sie passgenaue Handlungsempfehlungen,
+        was Sie in Ihrer Kommune gezielt zur Förderung des Radverkehrs tun können.
       </P>
       <LinkButtonWithArrowBlack className="mb-10" href="/plan-f-check/fragebogen">
         Direkt zum Plan F Check
       </LinkButtonWithArrowBlack>
 
-      <H3>Was ist das Ziel? </H3>
+      <H3>Was ist das Ziel?
+      </H3>
       <P>
         Unser Ziel ist es, Kommunen dabei zu unterstützen, fahrradfreundlicher zu werden. Mit der
         Durchführung des Plan F Checks erhalten Sie eine Einschätzung des aktuellen Status quo der
@@ -37,14 +38,14 @@ const title = 'Plan F Check'
         Kommune geeignet sind. Wir möchten Sie dabei unterstützen, zukunftsorientierte, effektive
         und effiziente Entscheidungen zu treffen, um die Fahrradmobilität zu fördern und die
         Lebensqualität für Ihre Bürger*innen zu verbessern. Die Förderung des Radverkehrs ist eine
-        gemeinsame Kraftanstrengung und wir sind fest entschlossen, Ihnen dabei zu helfen. Der
-        Plan F Check ist keineswegs ein Alleingang unsererseits. Bei der Entwicklung des Plan F
-        Checks haben wir eng mit unserem Arbeitskreis (Expert*innen aus der Verwaltung, Verbänden
-        und Wissenschaft) zusammengearbeitet.
+        gemeinsame Kraftanstrengung und wir sind fest entschlossen, Ihnen dabei zu helfen. Der Plan
+        F Check ist keineswegs ein Alleingang unsererseits. Bei der Entwicklung des Plan F Checks
+        haben wir eng mit unserem Arbeitskreis (Expert*innen aus der Verwaltung, Verbänden und
+        Wissenschaft) zusammengearbeitet.
       </P>
 
       <div class="mb-16">
-        <P className="font-bold text-black mb-1.5">Datenschutzhinweise</P>
+        <P className="mb-1.5 font-bold text-black">Datenschutzhinweise</P>
         <P className="text-xs md:text-xs">
           Die Teilnahme an dieser Umfrage ist ohne die Nennung Ihres Namens oder Ihrer Kommune
           möglich. Eine Registrierung ist für die Teilnahme nicht erforderlich. Auch bei dieser
@@ -66,7 +67,7 @@ const title = 'Plan F Check'
       </Link>
     </Content>
   </Section>
-  <Section className="bg-purple-300 rounded-b-none">
+  <Section className="rounded-b-none bg-purple-300">
     <Content>
       <H2 className="!mt-0">Sind Sie bereit den Plan F Check zu starten?</H2>
       <P>

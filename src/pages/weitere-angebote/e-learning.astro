@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets'
+
+import { articleProseClasses } from '~/components/core/articleProseClasses'
+import { MailLink } from '~/components/core/links'
 import { Content, Hero } from '~/components/Layout'
 import { ImageWithCopyright } from '~/components/Layout/ImageWithCopyright'
 import { Section } from '~/components/Layout/Section'
 import { LinkButtonWithArrow } from '~/components/TopicPage/LinkButtonWithArrow'
-import { articleProseClasses } from '~/components/core/articleProseClasses'
-import { MailLink } from '~/components/core/links'
 import ELearning from '~/components/WeitereAngebotePages/assets/E-Learning.jpg'
 import Layout from '~/layouts/Layout.astro'
 
@@ -29,7 +30,7 @@ const title = 'E-Learning'
         Die ersten 200 Teilnehmenden können kostenlos an dem Kurs teilnehmen. Hiernach kostet der
         Kurs 50 €. Der Kursraum wird bis Ende 2023 offen sein.
       </p>
-      <p>Hier geht es zu der Kursplattform </p>
+      <p>Hier geht es zu der Kursplattform</p>
       <LinkButtonWithArrow button="black" href="https://edu.fair-spaces.de/" blank>
         edu.fair-spaces.de
       </LinkButtonWithArrow>
@@ -71,8 +72,8 @@ Adresse:
       </LinkButtonWithArrow>
       <p>
         Bitte vorher über{' '}
-        <MailLink subject="Webinar und Datum des Termins">kontakt@plan-f.info</MailLink>{' '}
-        anmelden mit Betreff “Online Termin und Datum des Termins”.
+        <MailLink subject="Webinar und Datum des Termins">kontakt@plan-f.info</MailLink> anmelden
+        mit Betreff “Online Termin und Datum des Termins”.
       </p>
       <ImageWithCopyright copyright="Abbildung: Lernplattform Plan F">
         <Picture

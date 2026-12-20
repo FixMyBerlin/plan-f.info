@@ -1,19 +1,20 @@
 ---
-import { getCollection } from 'astro:content'
 import { Picture } from 'astro:assets'
+import { getCollection } from 'astro:content'
 import clsx from 'clsx'
+
+import Systematisierung from '~/components/ArticlePages/assets/Systematisierung_planF_1-9_2000px.jpg'
+import { planfProseClasses } from '~/components/core/articleProseClasses'
+import { Link } from '~/components/core/links'
 import { Content, Hero } from '~/components/Layout'
-import { Section } from '~/components/Layout/Section'
 import { CardText } from '~/components/Layout/CardText'
+import { Section } from '~/components/Layout/Section'
+import { Caption, H2, H3, P } from '~/components/Text'
+import { wikiPath } from '~/components/utils'
 import { CardTopic } from '~/components/WissensspeicherStartPage/CardTopic'
 import { CardWrapperWissensspeicherStartPage } from '~/components/WissensspeicherStartPage/CardWrapperWissensspeicherStartPage'
-import { Caption, H2, H3, P } from '~/components/Text'
-import { Link } from '~/components/core/links'
-import { planfProseClasses } from '~/components/core/articleProseClasses'
-import { wikiPath } from '~/components/utils'
-import Systematisierung from '~/components/ArticlePages/assets/Systematisierung_planF_1-9_2000px.jpg'
-import { optimizedSrc } from '~/lib/optimizeImage'
 import Layout from '~/layouts/Layout.astro'
+import { optimizedSrc } from '~/lib/optimizeImage'
 
 const title = 'Wie werde ich eine Fahrradfreundliche Kommune?'
 
@@ -37,9 +38,10 @@ const topicCards = await Promise.all(
         Eine fahrradfreundliche Kommune ist eine Stadt, Gemeinde oder Stadtteil / Bezirk, die sich
         darauf konzentriert, das Radfahren als eine attraktive, sichere und umweltfreundliche Form
         der Mobilität zu fördern. Es gibt auch fahrradfreundliche Bezirke und Stadtteile. In einer
-        fahrradfreundlichen Kommune ist es einfach und sicher, mit dem Fahrrad zu fahren. Die Kommune
-        setzt sich auch dafür ein, dass das Radfahren als eine wichtige und gleichberechtigte Form der
-        Mobilität angesehen wird und fördert es aktiv, zum Beispiel durch eine vielfältige Radkultur.
+        fahrradfreundlichen Kommune ist es einfach und sicher, mit dem Fahrrad zu fahren. Die
+        Kommune setzt sich auch dafür ein, dass das Radfahren als eine wichtige und
+        gleichberechtigte Form der Mobilität angesehen wird und fördert es aktiv, zum Beispiel durch
+        eine vielfältige Radkultur.
       </P>
       <P>
         Es ist daher wichtig, in verschiedenen Handlungsfeldern Maßnahmen umzusetzen, um den
@@ -57,15 +59,13 @@ const topicCards = await Promise.all(
       zugehörigen Praxisbeispiele
     </P>
     <CardWrapperWissensspeicherStartPage className="mt-10">
-      {
-        topicCards.map(({ topic, imageSrc }) => (
-          <CardTopic title={topic.data.name} link={`${basePath}/${topic.id}`} image={imageSrc}>
-            {topic.data.shortDescription && (
-              <p class="text-sm text-gray-700 md:text-base">{topic.data.shortDescription}</p>
-            )}
-          </CardTopic>
-        ))
-      }
+      {topicCards.map(({ topic, imageSrc }) => (
+        <CardTopic title={topic.data.name} link={`${basePath}/${topic.id}`} image={imageSrc}>
+          {topic.data.shortDescription && (
+            <p class="text-sm text-gray-700 md:text-base">{topic.data.shortDescription}</p>
+          )}
+        </CardTopic>
+      ))}
     </CardWrapperWissensspeicherStartPage>
   </Section>
   <Section>
@@ -97,8 +97,9 @@ const topicCards = await Promise.all(
       <H3>Radverkehrskonzept</H3>
       <P>
         Ein Radverkehrskonzept ist ein Planungs- und Strategiepapier, das sich auf die Förderung des
-        Fahrradverkehrs in einer Stadt oder Region konzentriert. Es ist ein umfassender Plan, der sich
-        auf verschiedene Aspekte des Radverkehrs bezieht (s. Handlungsfelder der Fahrradmobilität).
+        Fahrradverkehrs in einer Stadt oder Region konzentriert. Es ist ein umfassender Plan, der
+        sich auf verschiedene Aspekte des Radverkehrs bezieht (s. Handlungsfelder der
+        Fahrradmobilität).
       </P>
       <P>
         Ein Radverkehrskonzept wird in der Regel von der kommunalen Verwaltung oder einem externen
@@ -108,37 +109,38 @@ const topicCards = await Promise.all(
       </P>
       <P>
         Ein gutes Radverkehrskonzept sollte realistische und praktikable Ziele setzen, die in
-        Zusammenarbeit mit den Bürger*innen, den Interessengruppen und der Wirtschaft erreicht werden
-        können (s. „Zielformulierung“). Dabei sollten auch die langfristigen Entwicklungen in der
-        Stadt- und Verkehrsplanung berücksichtigt werden, wie beispielsweise die Entwicklung von neuen
-        Wohngebieten oder die Einführung von neuen Verkehrstechnologien.
+        Zusammenarbeit mit den Bürger*innen, den Interessengruppen und der Wirtschaft erreicht
+        werden können (s. „Zielformulierung“). Dabei sollten auch die langfristigen Entwicklungen in
+        der Stadt- und Verkehrsplanung berücksichtigt werden, wie beispielsweise die Entwicklung von
+        neuen Wohngebieten oder die Einführung von neuen Verkehrstechnologien.
       </P>
       <H3>Projektplan</H3>
       <P>
-        Das Radverkehrskonzept besteht aus vielen verschiedenen Maßnahmen. Es ist notwendig, für jede
-        Maßnahme oder jedes Maßnahmenbündel einen Projektplan anzufertigen, der alle erforderlichen
-        Schritte und Maßnahmen zur Umsetzung umfasst.
+        Das Radverkehrskonzept besteht aus vielen verschiedenen Maßnahmen. Es ist notwendig, für
+        jede Maßnahme oder jedes Maßnahmenbündel einen Projektplan anzufertigen, der alle
+        erforderlichen Schritte und Maßnahmen zur Umsetzung umfasst.
       </P>
       <P>Der Projektplan sollte aus diesen Punkten bestehen:</P>
       <ol class="flex flex-col gap-3">
         <CardText title="Zielgruppe">
           <P>
-            Definieren Sie die Zielgruppe und berücksichtigen Sie ihre Bedürfnisse und Anforderungen,
-            so haben z. B. Kinder andere Bedürfnisse als ältere Personen oder Berufspendler*innen.
+            Definieren Sie die Zielgruppe und berücksichtigen Sie ihre Bedürfnisse und
+            Anforderungen, so haben z. B. Kinder andere Bedürfnisse als ältere Personen oder
+            Berufspendler*innen.
           </P>
         </CardText>
         <CardText title="Ziele">
           <P>
-            Es sind messbare Ziele pro Maßnahme zu erarbeiten. Ziele sind z. B. Sicherheit, Reduktion
-            von Mobilitätsarmut, Umwelt- und Naturschutz, Erhöhung des Radverkehrsanteils und
-            Reduktion des Pkw-Verkehrs.
+            Es sind messbare Ziele pro Maßnahme zu erarbeiten. Ziele sind z. B. Sicherheit,
+            Reduktion von Mobilitätsarmut, Umwelt- und Naturschutz, Erhöhung des Radverkehrsanteils
+            und Reduktion des Pkw-Verkehrs.
           </P>
         </CardText>
         <CardText title="Budget & Personal">
           <P>
-            Budget & Personal: Das Budget ist zu definieren. Zudem ist es notwendig, die involvierten
-            Ämter, Planungsbehörden und ggf. Interessengruppen zu koordinieren. Eine koordinierte
-            Verwaltungstätigkeit ist unerlässlich, um einen reibungslosen Planungs- und
+            Budget & Personal: Das Budget ist zu definieren. Zudem ist es notwendig, die
+            involvierten Ämter, Planungsbehörden und ggf. Interessengruppen zu koordinieren. Eine
+            koordinierte Verwaltungstätigkeit ist unerlässlich, um einen reibungslosen Planungs- und
             Umsetzungsprozess zu gewährleisten. Hierbei sollten klare Verantwortlichkeiten definiert
             und eine verantwortliche Person für die Maßnahmensteuerung benannt werden.
           </P>
@@ -146,8 +148,8 @@ const topicCards = await Promise.all(
         <CardText title="Umsetzungsplan">
           <P>
             Dies ist die Umsetzung der Maßnahme selbst, das Produkt am Ende. Hierfür braucht es
-            Zeitpläne und Umsetzungsschritte in Verknüpfung mit dem verantwortlichen Personal. Mögliche
-            Herausforderungen und Risiken sind zu definieren und einzukalkulieren.
+            Zeitpläne und Umsetzungsschritte in Verknüpfung mit dem verantwortlichen Personal.
+            Mögliche Herausforderungen und Risiken sind zu definieren und einzukalkulieren.
           </P>
         </CardText>
         <CardText title="Priorisierung">
@@ -155,8 +157,8 @@ const topicCards = await Promise.all(
             Der Verkehrs- und Mobilitätssektor ist ein bedeutender Bereich für unser Leben in der
             Stadt und auf dem Land. Er steht in Zusammenhang mit vielen verschiedenen Bereichen und
             Aufgaben, z. B. kann die Luftqualität durch die Erhöhung des Radverkehrsanteils mit
-            gleichzeitiger Minderung von Kfz-Verkehren verbessert werden. In einem Projektplan sollten
-            auch diese Effekte berücksichtigt werden. Hierdurch können bessere strategische
+            gleichzeitiger Minderung von Kfz-Verkehren verbessert werden. In einem Projektplan
+            sollten auch diese Effekte berücksichtigt werden. Hierdurch können bessere strategische
             Entscheidungen und Priorisierungen getroffen werden.
           </P>
         </CardText>
@@ -164,22 +166,22 @@ const topicCards = await Promise.all(
           <P>
             Beteiligung: Eine erfolgreiche Umsetzung erfordert häufig eine breite Beteiligung aller
             Akteur*innen. Es ist daher wichtig, die Interessen und Bedürfnisse der Bevölkerung (auch
-            von Kindern), der Interessenverbände und der lokalen Unternehmen zu identifizieren. Hierzu
-            können öffentliche Veranstaltungen, Workshops, Arbeitskreise, Online-Foren oder Umfragen
-            genutzt werden, um die Meinungen und Wünsche der verschiedenen Interessengruppen zu
-            sammeln und zu berücksichtigen (mehr zu Beteiligung, s. unten).
+            von Kindern), der Interessenverbände und der lokalen Unternehmen zu identifizieren.
+            Hierzu können öffentliche Veranstaltungen, Workshops, Arbeitskreise, Online-Foren oder
+            Umfragen genutzt werden, um die Meinungen und Wünsche der verschiedenen
+            Interessengruppen zu sammeln und zu berücksichtigen (mehr zu Beteiligung, s. unten).
           </P>
         </CardText>
         <CardText title="Kommunikation">
           <P>
-            Kommunikation: Damit die Maßnahme nach Umsetzung Bekanntheit erfährt und genutzt wird, ist
-            es notwendig, diese zu kommunizieren. Entweder nach Umsetzung oder auch schon im Prozess.
-            Über Maßnahmen schon im Prozess zu informieren, erhöht ihre Akzeptanz, mindert Rückfragen
-            der Bevölkerung zum Umsetzungsstand, stärkt das Vertrauen in die Verwaltung und kann
-            notwendig sein, wenn die Bevölkerung am Planungs- und Gestaltungsprozess beteiligt wird.
-            Hierbei sollten sowohl klassische Werbemaßnahmen wie Plakate oder Broschüren, Kommunikation
-            über Social Media als auch zielgruppenorientierte Kommunikation an z. B. Schulen oder
-            Unternehmen eingesetzt werden.{' '}
+            Kommunikation: Damit die Maßnahme nach Umsetzung Bekanntheit erfährt und genutzt wird,
+            ist es notwendig, diese zu kommunizieren. Entweder nach Umsetzung oder auch schon im
+            Prozess. Über Maßnahmen schon im Prozess zu informieren, erhöht ihre Akzeptanz, mindert
+            Rückfragen der Bevölkerung zum Umsetzungsstand, stärkt das Vertrauen in die Verwaltung
+            und kann notwendig sein, wenn die Bevölkerung am Planungs- und Gestaltungsprozess
+            beteiligt wird. Hierbei sollten sowohl klassische Werbemaßnahmen wie Plakate oder
+            Broschüren, Kommunikation über Social Media als auch zielgruppenorientierte
+            Kommunikation an z. B. Schulen oder Unternehmen eingesetzt werden.{' '}
             <Link href="/wissensspeicher">
               Maßnahmen auch nachzulesen in unserem Wissensspeicher
             </Link>
@@ -188,10 +190,10 @@ const topicCards = await Promise.all(
         </CardText>
         <CardText title="Evaluation">
           <P>
-            Um den Erfolg und die Effektivität der Maßnahme zu messen und zu bewerten, ist es wichtig,
-            regelmäßige Evaluierungen durchzuführen. Hierzu können beispielsweise Interviews und
-            Umfragen zur Zufriedenheit der Nutzenden, Verkehrszählungen, Luft- und Lärmmessungen,
-            Audits Sicherheit, Umsetzungsstand, s. auch{' '}
+            Um den Erfolg und die Effektivität der Maßnahme zu messen und zu bewerten, ist es
+            wichtig, regelmäßige Evaluierungen durchzuführen. Hierzu können beispielsweise
+            Interviews und Umfragen zur Zufriedenheit der Nutzenden, Verkehrszählungen, Luft- und
+            Lärmmessungen, Audits Sicherheit, Umsetzungsstand, s. auch{' '}
             <Link href="/weitere-angebote/audits">Plan F Audit</Link> genutzt werden, um den
             Fortschritt zu messen und festzustellen, ob weitere Anpassungen oder Verbesserungen
             notwendig sind. Die Art der Evaluation hängt von den definierten Zielen ab. In unserem
@@ -201,8 +203,8 @@ const topicCards = await Promise.all(
       </ol>
       <P>
         Insgesamt erfordert der Weg zu einer fahrradfreundlichen Kommune ein ganzheitliches Konzept
-        und eine langfristige Planung. Wenn die Kommune diese Schritte befolgt und die Beteiligung und
-        Zusammenarbeit aller Interessengruppen fördert, kann sie zu einer fahrradfreundlicheren
+        und eine langfristige Planung. Wenn die Kommune diese Schritte befolgt und die Beteiligung
+        und Zusammenarbeit aller Interessengruppen fördert, kann sie zu einer fahrradfreundlicheren
         Kommune werden.
       </P>
     </Content>
@@ -210,19 +212,21 @@ const topicCards = await Promise.all(
   <Section className="bg-purple-300">
     <H2>Checkliste für die Planung und Umsetzung von Maßnahmen</H2>
     <P>
-      Eine Checkliste für die Maßnahmen zu erstellen hilft, um sicherzugehen, dass sie den gewünschten
-      Effekt haben. Nicht alle Punkte müssen für Ihre Maßnahme relevant sein.
+      Eine Checkliste für die Maßnahmen zu erstellen hilft, um sicherzugehen, dass sie den
+      gewünschten Effekt haben. Nicht alle Punkte müssen für Ihre Maßnahme relevant sein.
     </P>
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
-        <p><strong>1. Definition von Zielen der Maßnahme, z. B. </strong></p>
+        <p>
+          <strong>1. Definition von Zielen der Maßnahme, z. B. </strong>
+        </p>
         <ul>
           <li>Mobilitätsarmut wird reduziert und gesellschaftliche Teilhabe erhöht</li>
-          <li>Menschen mit körperlichen Einschränkungen werden erreicht </li>
-          <li>Erhöhung der objektiven Sicherheit (weniger Unfälle) </li>
-          <li>Erhöhung der sozialen / subjektiven Sicherheit </li>
-          <li>Fahrradnutzung wird praktischer </li>
-          <li>Radverkehrsanteil wird erhöht </li>
+          <li>Menschen mit körperlichen Einschränkungen werden erreicht</li>
+          <li>Erhöhung der objektiven Sicherheit (weniger Unfälle)</li>
+          <li>Erhöhung der sozialen / subjektiven Sicherheit</li>
+          <li>Fahrradnutzung wird praktischer</li>
+          <li>Radverkehrsanteil wird erhöht</li>
           <li>Komfort und Fahrspaß werden verbessert</li>
           <li>
             Zielt auf Lebensumbruchphasen ab (Kinder aus dem Haus, Umzug, neue Arbeitsstelle, von
@@ -232,20 +236,24 @@ const topicCards = await Promise.all(
         </ul>
       </div>
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
-        <p><strong>2. Ermittlung des Aufwands / Bereitstellung der Mittel</strong></p>
+        <p>
+          <strong>2. Ermittlung des Aufwands / Bereitstellung der Mittel</strong>
+        </p>
         <ul>
           <li>Personelle Mittel sind verfügbar</li>
           <li>Erhöhung der objektiven Sicherheit (weniger Unfälle)</li>
           <li>Einsatz von Fördermitteln prüfen</li>
-          <li>Zeitaufwand </li>
+          <li>Zeitaufwand</li>
           <li>Ggf. Durchführung Kosten-Nutzen-Analyse</li>
-          <li>Radverkehrsanteil wird erhöht </li>
+          <li>Radverkehrsanteil wird erhöht</li>
         </ul>
       </div>
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
-        <p><strong>3. Integration von Partizipation / Vernetzung</strong></p>
+        <p>
+          <strong>3. Integration von Partizipation / Vernetzung</strong>
+        </p>
         <ul>
-          <li> Interdisziplinäre Gestaltung</li>
+          <li>Interdisziplinäre Gestaltung</li>
           <li>Einbindung / Beteiligung verschiedener Akteur*innen im Gestaltungsprozess</li>
           <li>
             Maßnahme verfolgt einen partizipativen, geschlechterparitätischen und inklusiven Ansatz
@@ -254,7 +262,9 @@ const topicCards = await Promise.all(
       </div>
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
         <p>
-          <strong>4. Maßnahme trägt zur Lösung anderer kommunaler Problemstellungen bei (indirekt)</strong>
+          <strong>
+            4. Maßnahme trägt zur Lösung anderer kommunaler Problemstellungen bei (indirekt)
+          </strong>
         </p>
         <ul>
           <li>
@@ -270,10 +280,14 @@ const topicCards = await Promise.all(
         </ul>
       </div>
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
-        <p><strong>5. Evaluation / Formulierung von Indikatoren und messbaren Zielen</strong></p>
+        <p>
+          <strong>5. Evaluation / Formulierung von Indikatoren und messbaren Zielen</strong>
+        </p>
       </div>
       <div class={clsx('rounded-b-3xl bg-white px-6', planfProseClasses)}>
-        <p><strong>6. Übertragbarkeit</strong></p>
+        <p>
+          <strong>6. Übertragbarkeit</strong>
+        </p>
         <ul>
           <li>Wiederholungen sind möglich</li>
           <li>Maßnahme ist in anderen Stadtteilen (innerstädtisch) anwendbar</li>

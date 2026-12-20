@@ -1,7 +1,7 @@
 ---
 import { Content, Hero } from '~/components/Layout'
-import { Section } from '~/components/Layout/Section'
 import { CardText } from '~/components/Layout/CardText'
+import { Section } from '~/components/Layout/Section'
 import { P } from '~/components/Text'
 import Layout from '~/layouts/Layout.astro'
 
@@ -41,13 +41,11 @@ const participationCardTexts = [
   <Section>
     <Content>
       <div class="flex flex-col gap-6">
-        {
-          participationCardTexts.map(({ cardTitle, content }) => (
-            <CardText title={cardTitle}>
-              <P>{content}</P>
-            </CardText>
-          ))
-        }
+        {participationCardTexts.map(({ cardTitle, content }) => (
+          <CardText title={cardTitle}>
+            <P>{content}</P>
+          </CardText>
+        ))}
       </div>
       <P>
         Auf den Punkt gebracht kann die Beteiligung von Menschen in der Radverkehrsförderung dazu

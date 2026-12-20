@@ -24,16 +24,14 @@ const offers = menuItemsWithChildren['Weitere Angebote']
   <Section>
     <Content>
       <div class="flex flex-col gap-10">
-        {
-          Object.keys(offers).map((key) => (
-            <PageTeaserCard
-              title={key}
-              link={`${menuItems['Weitere Angebote']}${offers[key as keyof typeof offers]}`}
-            >
-              {moreOffersTeaserTexts[key]}
-            </PageTeaserCard>
-          ))
-        }
+        {Object.keys(offers).map((key) => (
+          <PageTeaserCard
+            title={key}
+            link={`${menuItems['Weitere Angebote']}${offers[key as keyof typeof offers]}`}
+          >
+            {moreOffersTeaserTexts[key]}
+          </PageTeaserCard>
+        ))}
       </div>
     </Content>
   </Section>

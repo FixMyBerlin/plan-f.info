@@ -1,17 +1,18 @@
 ---
 import type { GetStaticPaths } from 'astro'
-import { Section } from '~/components/Layout/Section'
+
 import { LinkListBlackButton } from '~/components/Layout/LinkListBlackButton'
 import { PageIntro } from '~/components/Layout/PageIntro'
+import { Section } from '~/components/Layout/Section'
 import { WikiHero } from '~/components/Layout/WikiHero'
 import { H2, P } from '~/components/Text'
 import { CardMeasure } from '~/components/TopicPage/CardMeasure'
 import { CardWrapperTopicPage } from '~/components/TopicPage/CardWrapperTopicPage'
 import { wikiColors, wikiPath } from '~/components/utils'
+import Layout from '~/layouts/Layout.astro'
 import { getSideNavTree, getSortedTopics, measuresForTopic } from '~/lib/content'
 import { renderMarkdown } from '~/lib/markdown'
 import { optimizedSrc } from '~/lib/optimizeImage'
-import Layout from '~/layouts/Layout.astro'
 
 export const getStaticPaths = (async () => {
   const topics = await getSortedTopics()
@@ -48,7 +49,11 @@ const descriptionHTML = renderMarkdown(topic.data.description)
 
   <Section className="mb-12 grid gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-5">
     <LinkListBlackButton client:visible links={topic.data.guidelines} title="Leitfäden" />
-    <LinkListBlackButton client:visible links={topic.data.additionalResources} title="weitere Hinweise" />
+    <LinkListBlackButton
+      client:visible
+      links={topic.data.additionalResources}
+      title="weitere Hinweise"
+    />
     <LinkListBlackButton client:visible links={topic.data.fundings} title="Fördermöglichkeiten" />
   </Section>
 
@@ -59,16 +64,11 @@ const descriptionHTML = renderMarkdown(topic.data.description)
       Sie auch viele Praxisbeispiele
     </P>
     <CardWrapperTopicPage className="mt-12">
-      {
-        measures.map((measure) => (
-          <CardMeasure
-            title={measure.data.name}
-            link={`/${wikiPath}/${topic.id}/${measure.id}/`}
-          >
-            <p class="text-sm text-gray-700 md:text-base">{measure.data.shortDescription}</p>
-          </CardMeasure>
-        ))
-      }
+      {measures.map((measure) => (
+        <CardMeasure title={measure.data.name} link={`/${wikiPath}/${topic.id}/${measure.id}/`}>
+          <p class="text-sm text-gray-700 md:text-base">{measure.data.shortDescription}</p>
+        </CardMeasure>
+      ))}
     </CardWrapperTopicPage>
   </Section>
 </Layout>
