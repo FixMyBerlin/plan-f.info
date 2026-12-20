@@ -1,7 +1,7 @@
 ---
 import { Content, Hero } from '~/components/Layout'
-import { Section } from '~/components/Layout/Section'
 import { CardText } from '~/components/Layout/CardText'
+import { Section } from '~/components/Layout/Section'
 import { H3, P } from '~/components/Text'
 import Layout from '~/layouts/Layout.astro'
 
@@ -100,31 +100,28 @@ const negativeMotivationCardTexts = [
       <P>
         In der Radverkehrsförderung ist eine zielgruppenspezifische Ansprache sinnvoll, um möglichst
         viele Personen erreichen zu können. Personen haben verschiedene Motive, weshalb sie das
-        Fahrrad als Verkehrsmittel nutzen oder auch nicht nutzen. Sie gilt es zu verstehen und Treiber
-        entsprechend zu fördern sowie Hindernissen entgegenzuwirken.
+        Fahrrad als Verkehrsmittel nutzen oder auch nicht nutzen. Sie gilt es zu verstehen und
+        Treiber entsprechend zu fördern sowie Hindernissen entgegenzuwirken.
       </P>
       <H3>Motive für die Nutzung des Fahrrads können sein:</H3>
 
       <div class="flex flex-col gap-6">
-        {
-          motivationCardTexts.map(({ cardTitle, content }) => (
-            <CardText title={cardTitle}>
-              <P>{content}</P>
-            </CardText>
-          ))
-        }
+        {motivationCardTexts.map(({ cardTitle, content }) => (
+          <CardText title={cardTitle}>
+            <P>{content}</P>
+          </CardText>
+        ))}
       </div>
 
-      <H3>Motive, weshalb Personen das Fahrrad nicht als Verkehrsmittel im Alltag nutzen, können sein:</H3>
+      <H3>Motive, weshalb Personen das Fahrrad nicht als Verkehrsmittel im Alltag nutzen, können
+        sein:</H3>
 
       <div class="flex flex-col gap-6">
-        {
-          negativeMotivationCardTexts.map(({ cardTitle, content }) => (
-            <CardText title={cardTitle}>
-              <P>{content}</P>
-            </CardText>
-          ))
-        }
+        {negativeMotivationCardTexts.map(({ cardTitle, content }) => (
+          <CardText title={cardTitle}>
+            <P>{content}</P>
+          </CardText>
+        ))}
       </div>
       <P>
         Die Radverkehrsförderung an die Motive der Radnutzung bzw. Nicht-Nutzung anzupassen, ist

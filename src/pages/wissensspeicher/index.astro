@@ -3,12 +3,12 @@ import { Content } from '~/components/Layout'
 import { Section } from '~/components/Layout/Section'
 import { WikiHero } from '~/components/Layout/WikiHero'
 import { H2, P } from '~/components/Text'
+import { wikiColors, wikiPath } from '~/components/utils'
 import { CardTopic } from '~/components/WissensspeicherStartPage/CardTopic'
 import { CardWrapperWissensspeicherStartPage } from '~/components/WissensspeicherStartPage/CardWrapperWissensspeicherStartPage'
-import { wikiColors, wikiPath } from '~/components/utils'
+import Layout from '~/layouts/Layout.astro'
 import { getSideNavTree, getSortedTopics } from '~/lib/content'
 import { optimizedSrc } from '~/lib/optimizeImage'
-import Layout from '~/layouts/Layout.astro'
 
 const title = 'Wissensspeicher'
 
@@ -22,17 +22,8 @@ const topicCards = await Promise.all(
 )
 ---
 
-<Layout
-  title={title}
-  bgColor={wikiColors.root}
-  breadcrumbs={['Wissensspeicher']}
-  sideNav={sideNav}
->
-  <WikiHero
-    title={title}
-    bgColor={wikiColors.root}
-    breadcrumbNames={['Wissensspeicher']}
-  />
+<Layout title={title} bgColor={wikiColors.root} breadcrumbs={['Wissensspeicher']} sideNav={sideNav}>
+  <WikiHero title={title} bgColor={wikiColors.root} breadcrumbNames={['Wissensspeicher']} />
   <Section>
     <Content>
       <P>
@@ -66,19 +57,13 @@ const topicCards = await Promise.all(
       zugehörigen Praxisbeispiele
     </P>
     <CardWrapperWissensspeicherStartPage className="mt-10">
-      {
-        topicCards.map(({ topic, imageSrc }) => (
-          <CardTopic
-            title={topic.data.name}
-            link={`/${wikiPath}/${topic.id}/`}
-            image={imageSrc}
-          >
-            {topic.data.shortDescription && (
-              <p class="text-sm text-gray-700 md:text-base">{topic.data.shortDescription}</p>
-            )}
-          </CardTopic>
-        ))
-      }
+      {topicCards.map(({ topic, imageSrc }) => (
+        <CardTopic title={topic.data.name} link={`/${wikiPath}/${topic.id}/`} image={imageSrc}>
+          {topic.data.shortDescription && (
+            <p class="text-sm text-gray-700 md:text-base">{topic.data.shortDescription}</p>
+          )}
+        </CardTopic>
+      ))}
     </CardWrapperWissensspeicherStartPage>
   </Section>
 </Layout>

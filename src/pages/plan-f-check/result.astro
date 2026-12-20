@@ -7,9 +7,9 @@ import {
   PlanFCheckResultPage,
   type ResultTopic,
 } from '~/components/PlanFCheck/PlanFCheckResultPage'
+import Layout from '~/layouts/Layout.astro'
 import { getSortedExamples, getSortedMeasures, getSortedTopics } from '~/lib/content'
 import { optimizedSrc } from '~/lib/optimizeImage'
-import Layout from '~/layouts/Layout.astro'
 
 const [topics, measures, examples] = await Promise.all([
   getSortedTopics(),

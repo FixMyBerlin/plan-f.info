@@ -11,19 +11,32 @@
     "node": true
   },
   "rules": {
-    "react/react-compiler": "error",
     "react/react-in-jsx-scope": "off",
-    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
-    "no-underscore-dangle": ["warn", { "allow": ["_paq"] }]
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css"]
+      }
+    ],
+    "no-underscore-dangle": [
+      "warn",
+      {
+        "allow": ["_paq"]
+      }
+    ]
   },
   "overrides": [
     {
       "files": ["scripts/**/*.ts", "*.config.*"],
-      "env": { "node": true }
+      "env": {
+        "node": true
+      }
     },
     {
       "files": ["src/components/PlanFCheck/PlanFCheckResultPage.tsx"],
-      "rules": { "react/react-compiler": "off" }
+      "rules": {
+        "react/set-state-in-effect": "off"
+      }
     }
   ],
   "ignorePatterns": ["dist", ".astro", ".netlify", "node_modules", "public/search"]

@@ -22,7 +22,9 @@ const articleTeaserTexts: Record<string, string> = {
     'Es gibt zahlreiche Anlaufstellen, neben Plan F, um sich weiter informieren und beraten zu lassen. Diese Stellen sind auf nationaler, landesebene und regionaler Ebene gestreut und bieten unterschiedliche Unterstützungen.',
 }
 
-const articleKeys = Object.keys(menuItemsWithChildren.Artikel).filter((key) => key !== 'Alle Artikel')
+const articleKeys = Object.keys(menuItemsWithChildren.Artikel).filter(
+  (key) => key !== 'Alle Artikel',
+)
 ---
 
 <Layout title={title}>
@@ -34,16 +36,14 @@ const articleKeys = Object.keys(menuItemsWithChildren.Artikel).filter((key) => k
   <Section>
     <Content>
       <div class="flex flex-col gap-10">
-        {
-          articleKeys.map((key) => (
-            <PageTeaserCard
-              title={key}
-              link={`${menuItems.Artikel}${menuItemsWithChildren.Artikel[key as keyof typeof menuItemsWithChildren.Artikel]}`}
-            >
-              {articleTeaserTexts[key]}
-            </PageTeaserCard>
-          ))
-        }
+        {articleKeys.map((key) => (
+          <PageTeaserCard
+            title={key}
+            link={`${menuItems.Artikel}${menuItemsWithChildren.Artikel[key as keyof typeof menuItemsWithChildren.Artikel]}`}
+          >
+            {articleTeaserTexts[key]}
+          </PageTeaserCard>
+        ))}
       </div>
     </Content>
   </Section>

@@ -1,10 +1,13 @@
 ---
 import type { GetStaticPaths } from 'astro'
 import { Picture } from 'astro:assets'
+import { getCollection } from 'astro:content'
+
 import {
   CommunityEntriesSection,
   type CommunityEntryItem,
 } from '~/components/CommunityEntries/CommunityEntriesSection'
+import { Prose } from '~/components/core/Prose'
 import { Pagination } from '~/components/ExamplePage/Pagination'
 import { SpatialStructureInfoPopover } from '~/components/ExamplePage/SpatialStructureInfoPopover'
 import { CardText } from '~/components/Layout/CardText'
@@ -13,13 +16,11 @@ import { LinkListBlackButton } from '~/components/Layout/LinkListBlackButton'
 import { Section } from '~/components/Layout/Section'
 import { WikiHero } from '~/components/Layout/WikiHero'
 import { H2, H3 } from '~/components/Text'
-import { Prose } from '~/components/core/Prose'
 import { wikiColors } from '~/components/utils'
-import { getCollection } from 'astro:content'
+import Layout from '~/layouts/Layout.astro'
 import { examplesForMeasure, getSideNavTree, getSortedExamples } from '~/lib/content'
 import { renderMarkdown } from '~/lib/markdown'
 import { optimizedAwardLogo, optimizedPlaceholder, optimizedSrc } from '~/lib/optimizeImage'
-import Layout from '~/layouts/Layout.astro'
 
 export const getStaticPaths = (async () => {
   const [examples, measures, topics] = await Promise.all([
@@ -76,7 +77,11 @@ const steckbrief: { key: string; label: string; value: string; withInfo?: boolea
   { key: 'subcategory', label: 'Maßnahmentyp', value: d.subcategory },
   { key: 'title', label: 'Name des Projektes', value: d.title },
   { key: 'countryState', label: 'Bundesland', value: d.countryState },
-  { key: 'population', label: 'Einwohner*innen', value: Number(d.population).toLocaleString('de-DE') },
+  {
+    key: 'population',
+    label: 'Einwohner*innen',
+    value: Number(d.population).toLocaleString('de-DE'),
+  },
   { key: 'spatialStructure', label: 'Besiedelung', value: d.spatialStructure, withInfo: true },
   { key: 'centrality', label: 'Lage', value: d.centrality, withInfo: true },
   { key: 'commune', label: 'Kommune', value: d.commune },
@@ -127,50 +132,46 @@ const communityEntryItems: CommunityEntryItem[] = await Promise.all(
       {/* shortDescription is a plain Strapi string (not richtext) → render raw, not via
           renderMarkdown, otherwise gender-stars like "Radfahrer*innen" would be italicized. */}
       <Prose markdownHTML={d.shortDescription} />
-      {
-        d.image?.image && (
-          <ImageWithCopyright className="mt-8" copyright={d.image.copyright}>
-            <Picture
-              src={d.image.image}
-              width={1280}
-              widths={[390, 800, 1280]}
-              sizes="(min-width: 1366px) 1216px, 100vw"
-              formats={['avif']}
-              fallbackFormat="webp"
-              alt="Titelbild"
-              class="h-auto w-full"
-              pictureAttributes={{ class: 'block w-full' }}
-            />
-          </ImageWithCopyright>
-        )
-      }
-      <div class="mt-8 rounded-br-3xl rounded-tl-3xl bg-lime-200 p-5 py-6 md:p-10">
+      {d.image?.image && (
+        <ImageWithCopyright className="mt-8" copyright={d.image.copyright}>
+          <Picture
+            src={d.image.image}
+            width={1280}
+            widths={[390, 800, 1280]}
+            sizes="(min-width: 1366px) 1216px, 100vw"
+            formats={['avif']}
+            fallbackFormat="webp"
+            alt="Titelbild"
+            class="h-auto w-full"
+            pictureAttributes={{ class: 'block w-full' }}
+          />
+        </ImageWithCopyright>
+      )}
+      <div class="mt-8 rounded-tl-3xl rounded-br-3xl bg-lime-200 p-5 py-6 md:p-10">
         <H2>{d.commune}</H2>
         <table class="table-auto">
           <tbody class="flex flex-col gap-2">
-            {
-              steckbrief.map((row) => (
-                <tr class="grid grid-cols-1 gap-3 text-gray-700 md:grid-cols-2 lg:grid-cols-3">
-                  <td>
-                    {row.withInfo ? (
-                      <div class="flex gap-1">
-                        <p class="relative whitespace-nowrap font-bold uppercase text-gray-700">
-                          {row.label}
-                        </p>
-                        <SpatialStructureInfoPopover client:visible />
-                      </div>
-                    ) : (
-                      <p class="whitespace-nowrap font-bold uppercase text-gray-700">{row.label}</p>
-                    )}
-                  </td>
-                  <td class="col-span-2">
-                    <p class="text-gray-700">{row.value}</p>
-                  </td>
-                </tr>
-              ))
-            }
+            {steckbrief.map((row) => (
+              <tr class="grid grid-cols-1 gap-3 text-gray-700 md:grid-cols-2 lg:grid-cols-3">
+                <td>
+                  {row.withInfo ? (
+                    <div class="flex gap-1">
+                      <p class="relative font-bold whitespace-nowrap text-gray-700 uppercase">
+                        {row.label}
+                      </p>
+                      <SpatialStructureInfoPopover client:visible />
+                    </div>
+                  ) : (
+                    <p class="font-bold whitespace-nowrap text-gray-700 uppercase">{row.label}</p>
+                  )}
+                </td>
+                <td class="col-span-2">
+                  <p class="text-gray-700">{row.value}</p>
+                </td>
+              </tr>
+            ))}
             <tr class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              <td class="prose whitespace-nowrap font-bold uppercase text-gray-700">
+              <td class="prose font-bold whitespace-nowrap text-gray-700 uppercase">
                 <p>Zuständige Abteilung</p>
               </td>
               <td class="col-span-2">
@@ -178,7 +179,7 @@ const communityEntryItems: CommunityEntryItem[] = await Promise.all(
               </td>
             </tr>
             <tr class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              <td class="font-bold uppercase text-gray-700">Lokale Herausforderungen</td>
+              <td class="font-bold text-gray-700 uppercase">Lokale Herausforderungen</td>
               <td class="col-span-2">
                 <Prose className="prose-p:!mt-0" markdownHTML={renderMarkdown(d.localChallenges)} />
               </td>
@@ -204,64 +205,60 @@ const communityEntryItems: CommunityEntryItem[] = await Promise.all(
             markdownHTML={renderMarkdown(d.personnelExpenses)}
           />
           <CardText title="Beteiligte Ämter" markdownHTML={renderMarkdown(d.authorities)} />
-          {
-            d.stakeholders && (
-              <CardText
-                title="Beteiligte Akteur*innen"
-                markdownHTML={renderMarkdown(d.stakeholders)}
-              />
-            )
-          }
+          {d.stakeholders && (
+            <CardText
+              title="Beteiligte Akteur*innen"
+              markdownHTML={renderMarkdown(d.stakeholders)}
+            />
+          )}
           <CardText
             title="Kommunikation der Maßnahme"
             markdownHTML={renderMarkdown(d.communication)}
           />
           <CardText title="Herausforderungen" markdownHTML={renderMarkdown(d.challenges)} />
-          {
-            d.particularities && (
-              <CardText title="Besonderheiten" markdownHTML={renderMarkdown(d.particularities)} />
-            )
-          }
+          {d.particularities && (
+            <CardText title="Besonderheiten" markdownHTML={renderMarkdown(d.particularities)} />
+          )}
         </div>
       </div>
-      <LinkListBlackButton client:visible className="mt-12" links={d.links} titleMono title="Links" />
-      {
-        d.awards.length > 0 && (
-          <div class="mt-12">
-            <H2>Auszeichnungen</H2>
-            {d.awards.map((award) => (
-              <div class="mt-8 flex gap-3 md:gap-6">
-                {award.logo && award.logoSrc && (
-                  <ImageWithCopyright copyright={award.logoCopyright}>
-                    <img src={award.logoSrc} alt={award.name} />
-                  </ImageWithCopyright>
-                )}
-                <div class="flex flex-col justify-start">
-                  {award.name && <H3 className="mt-0 md:mt-0">{award.name}</H3>}
-                  <Prose className="line-clamp-4" markdownHTML={renderMarkdown(award.description)} />
-                </div>
+      <LinkListBlackButton
+        client:visible
+        className="mt-12"
+        links={d.links}
+        titleMono
+        title="Links"
+      />
+      {d.awards.length > 0 && (
+        <div class="mt-12">
+          <H2>Auszeichnungen</H2>
+          {d.awards.map((award) => (
+            <div class="mt-8 flex gap-3 md:gap-6">
+              {award.logo && award.logoSrc && (
+                <ImageWithCopyright copyright={award.logoCopyright}>
+                  <img src={award.logoSrc} alt={award.name} />
+                </ImageWithCopyright>
+              )}
+              <div class="flex flex-col justify-start">
+                {award.name && <H3 className="mt-0 md:mt-0">{award.name}</H3>}
+                <Prose className="line-clamp-4" markdownHTML={renderMarkdown(award.description)} />
               </div>
-            ))}
-          </div>
-        )
-      }
+            </div>
+          ))}
+        </div>
+      )}
 
-      {
-        d.notes && (
-          <div class="mt-12">
-            <H2>Anmerkungen</H2>
-            <Prose markdownHTML={renderMarkdown(d.notes)} />
-          </div>
-        )
-      }
-      {
-        d.sources && (
-          <div class="mt-12 flex items-start">
-            <Prose className="mr-1" markdownHTML="<p>Quelle des Praxisbeispiels: </p>" />
-            <Prose markdownHTML={renderMarkdown(d.sources)} />
-          </div>
-        )
-      }
+      {d.notes && (
+        <div class="mt-12">
+          <H2>Anmerkungen</H2>
+          <Prose markdownHTML={renderMarkdown(d.notes)} />
+        </div>
+      )}
+      {d.sources && (
+        <div class="mt-12 flex items-start">
+          <Prose className="mr-1" markdownHTML="<p>Quelle des Praxisbeispiels: </p>" />
+          <Prose markdownHTML={renderMarkdown(d.sources)} />
+        </div>
+      )}
     </section>
     <Pagination
       pos={pagination.pos}
@@ -272,5 +269,7 @@ const communityEntryItems: CommunityEntryItem[] = await Promise.all(
     />
   </Section>
 
-  {communityEntryItems.length > 0 && <CommunityEntriesSection communityEntries={communityEntryItems} />}
+  {communityEntryItems.length > 0 && (
+    <CommunityEntriesSection communityEntries={communityEntryItems} />
+  )}
 </Layout>

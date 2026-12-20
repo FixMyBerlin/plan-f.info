@@ -1,9 +1,9 @@
 ---
+import { Link, MailLink } from '~/components/core/links'
+import { planFMarkdownProseClasses } from '~/components/core/Prose'
 import { Content, Hero } from '~/components/Layout'
 import { Section } from '~/components/Layout/Section'
 import { Caption, H2, H3, P } from '~/components/Text'
-import { planFMarkdownProseClasses } from '~/components/core/Prose'
-import { Link, MailLink } from '~/components/core/links'
 import Layout from '~/layouts/Layout.astro'
 
 const title = 'Über Plan F'
@@ -13,15 +13,16 @@ const title = 'Über Plan F'
   <Hero bgColor="bg-green-500" title={title} />
   <Section>
     <Content>
-      <H2>Was ist Plan F? </H2>
+      <H2>Was ist Plan F?
+      </H2>
       <P>
         Einen Plan zu haben, ist gut. Plan F zu haben, ist sehr gut. F wie Fahrrad, Fortschritt und
         Fachthemen. Plan F unterstützt Kommunen bei der Förderung des Radverkehrs. Dafür
-        strukturieren wir bestehendes Wissen, Maßnahmen und Leitfäden zur Fahrradmobilität und zeigen
-        notwendige Handlungsfelder auf. Ergänzt wird die Übersicht durch aktuelle Beispiele aus der
-        kommunalen Praxis, die auf städtische und zielgruppenspezifische Besonderheiten eingehen.
-        Kommunen erhalten auf diese Weise einen Überblick und konkrete Handlungsmöglichkeiten zur
-        Radverkehrsförderung.
+        strukturieren wir bestehendes Wissen, Maßnahmen und Leitfäden zur Fahrradmobilität und
+        zeigen notwendige Handlungsfelder auf. Ergänzt wird die Übersicht durch aktuelle Beispiele
+        aus der kommunalen Praxis, die auf städtische und zielgruppenspezifische Besonderheiten
+        eingehen. Kommunen erhalten auf diese Weise einen Überblick und konkrete
+        Handlungsmöglichkeiten zur Radverkehrsförderung.
       </P>
       <P>
         Das Herzstück von Plan F ist die Systematisierung mit den Praxisbeispielen und Leitfäden.
@@ -49,13 +50,14 @@ const title = 'Über Plan F'
       <P>
         In jedem Praxisbeispiel werden die Kommunen, welche die Maßnahmen umgesetzt haben, kurz (mit
         Größe, Lage, lokalen Herausforderungen) beschrieben. Die Maßnahmen und der Umsetzungsprozess
-        werden u. a. anhand der angesprochenen Zielgruppen, Einbindung der Bevölkerung, Ziele, Kosten,
-        Nutzung von Fördermitteln, Kommunikation und Herausforderungen vertiefend dargestellt.
+        werden u. a. anhand der angesprochenen Zielgruppen, Einbindung der Bevölkerung, Ziele,
+        Kosten, Nutzung von Fördermitteln, Kommunikation und Herausforderungen vertiefend
+        dargestellt.
       </P>
       <P>
         Auch wird auf Besonderheiten eingegangen, wie durchgeführte Evaluation, Beteiligung,
-        interkommunale Maßnahme, temporäre oder Einsteiger*innenmaßnahmen. Über die intelligente Suche
-        kann nach verschiedenen Stichpunkten gesucht werden.
+        interkommunale Maßnahme, temporäre oder Einsteiger*innenmaßnahmen. Über die intelligente
+        Suche kann nach verschiedenen Stichpunkten gesucht werden.
       </P>
       <P>
         Relevante Leitfäden, Förderprogramme und weitere Hinweise sind den Handlungsfeldern und
@@ -79,8 +81,8 @@ const title = 'Über Plan F'
       </P>
       <H3>Pressestelle</H3>
       <P>
-        Presseanfragen können an: <MailLink>kontakt@plan-f.info</MailLink>{' '}
-        und 0176 / 807 122 12 gerichtet werden.
+        Presseanfragen können an: <MailLink>kontakt@plan-f.info</MailLink> und 0176 / 807 122 12
+        gerichtet werden.
       </P>
       <Caption className="pt-12">
         Plan F ist ein gemeinsames Projekt von fair spaces und FixMyCity und wird vom

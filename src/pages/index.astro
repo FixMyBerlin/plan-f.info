@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
+
+import { YouTubePreview } from '~/components/core/links/YouTubePreview'
 import { Content } from '~/components/Layout'
 import { Section } from '~/components/Layout/Section'
 import { SearchBar } from '~/components/SearchBar'
@@ -10,9 +12,8 @@ import { type ExampleCard, RandomExamples } from '~/components/StartPage/RandomE
 import { H2, H3, P } from '~/components/Text'
 import { LinkButtonWithArrow } from '~/components/TopicPage/LinkButtonWithArrow'
 import { wikiPath } from '~/components/utils'
-import { YouTubePreview } from '~/components/core/links/YouTubePreview'
-import { optimizedSrc } from '~/lib/optimizeImage'
 import Layout from '~/layouts/Layout.astro'
+import { optimizedSrc } from '~/lib/optimizeImage'
 
 const title = 'Impulse für die kommunale Fahrradmobilität'
 
@@ -52,9 +53,7 @@ const youtubePreviewSrc = await optimizedSrc(ErklaervideoPlanF, 800)
 ---
 
 <Layout title={title}>
-  <Section
-    className="relative flex flex-col items-start justify-between gap-4 !bg-green-500 px-5 !pt-32 pb-8 md:flex-row-reverse md:pb-16 md:pl-8 lg:px-10"
-  >
+  <Section className="relative flex flex-col items-start justify-between gap-4 !bg-green-500 px-5 !pt-32 pb-8 md:flex-row-reverse md:pb-16 md:pl-8 lg:px-10">
     <div class="flex w-full justify-end">
       <LinkButtonWithArrow button="black" href="/ueber">Was ist Plan F</LinkButtonWithArrow>
     </div>
@@ -74,13 +73,11 @@ const youtubePreviewSrc = await optimizedSrc(ErklaervideoPlanF, 800)
       zugehörigen Praxisbeispiele
     </P>
     <CardWrapperTopicsLandingPage className="mt-10">
-      {
-        topicCards.map(({ topic, imageSrc }) => (
-          <CardTopicTitle link={`${wikiPath}/${topic.id}`} image={imageSrc}>
-            <h3 class="text-lg font-bold text-black md:text-xl">{topic.data.name}</h3>
-          </CardTopicTitle>
-        ))
-      }
+      {topicCards.map(({ topic, imageSrc }) => (
+        <CardTopicTitle link={`${wikiPath}/${topic.id}`} image={imageSrc}>
+          <h3 class="text-lg font-bold text-black md:text-xl">{topic.data.name}</h3>
+        </CardTopicTitle>
+      ))}
     </CardWrapperTopicsLandingPage>
   </Section>
 
@@ -123,8 +120,8 @@ const youtubePreviewSrc = await optimizedSrc(ErklaervideoPlanF, 800)
       </LinkButtonWithArrow>
       <P className="mt-20 md:mt-20">
         Plan F ist ein gemeinsames Projekt von fair spaces und FixMyCity und wird vom
-        Bundesministerium für Digitales und Verkehr (BMDV) im Rahmen des Nationalen
-        Radverkehrsplan (NRVP) gefördert.
+        Bundesministerium für Digitales und Verkehr (BMDV) im Rahmen des Nationalen Radverkehrsplan
+        (NRVP) gefördert.
       </P>
     </Content>
   </Section>
