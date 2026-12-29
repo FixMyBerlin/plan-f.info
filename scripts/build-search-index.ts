@@ -10,7 +10,7 @@
  *
  * Run via `bun run build:search` (also part of `bun run build`).
  */
-import { readdirSync, readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import lunr from 'lunr'

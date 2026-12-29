@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import React, { type ReactNode } from 'react'
 
-import { Prose, planFMarkdownProseClasses } from '../core/Prose'
+import { planFMarkdownProseClasses, Prose } from '../core/Prose'
 
 type Props = {
   title: string

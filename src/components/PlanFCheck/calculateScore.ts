@@ -1,9 +1,9 @@
 import {
   allQuestions,
-  type Topic,
   type Measure,
   type MeasureType,
   type Question,
+  type Topic,
 } from './questions.const'
 
 export const calculateScore = (answers: number[], questions: Question[]) => {

@@ -19,7 +19,7 @@ export const NavigationMobile: React.FC<Props> = ({ children, path, className })
   return (
     <Menu>
       {({ open }: { open: boolean }) => (
-        <nav className={clsx(className, open ? 'z-30' : 'z-10 ', 'fixed w-full bg-green-500')}>
+        <nav className={clsx(className, open ? 'z-30' : 'z-10', 'fixed w-full bg-green-500')}>
           <div className={clsx('z-30 mx-auto px-4 pb-2 sm:px-6 lg:px-8')}>
             <div className="flex h-16 justify-between">
               <Link className="flex flex-col justify-center" href="/">
@@ -61,7 +61,7 @@ export const NavigationMobile: React.FC<Props> = ({ children, path, className })
                     {key in menuItemsWithChildren ? (
                       <NavigationMobileDisclosure
                         // Inner Menu Button
-                        button={<p className={clsx('whitespace-nowrap !text-sm')}>{key}</p>}
+                        button={<p className={clsx('!text-sm whitespace-nowrap')}>{key}</p>}
                       >
                         {/* children: Inner Menu Panel */}
                         {/* List of all children */}

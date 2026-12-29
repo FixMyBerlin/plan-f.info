@@ -25,7 +25,7 @@ export const H2: React.FC<Props> = ({ id, className, children }) => {
     <h2
       id={id}
       className={clsx(
-        '!leading:snug mb-2 mt-8 font-mono text-xl font-normal text-black md:mb-5 md:mt-10 md:text-3xl md:!leading-normal',
+        '!leading:snug mt-8 mb-2 font-mono text-xl font-normal text-black md:mt-10 md:mb-5 md:text-3xl md:!leading-normal',
         className,
       )}
     >
@@ -39,7 +39,7 @@ export const H3: React.FC<Props> = ({ id, className, children }) => {
     <h3
       id={id}
       className={clsx(
-        'mb-4 mt-8 text-lg font-bold text-black md:mb-6 md:mt-10 md:text-xl',
+        'mt-8 mb-4 text-lg font-bold text-black md:mt-10 md:mb-6 md:text-xl',
         className,
       )}
     >
@@ -52,7 +52,7 @@ export const P: React.FC<Props> = ({ id, className, children }) => {
     <p
       id={id}
       className={clsx(
-        'mb-4 mt-4 text-sm text-gray-700 md:mb-6 md:mt-6 md:text-base',
+        'mt-4 mb-4 text-sm text-gray-700 md:mt-6 md:mb-6 md:text-base',
         leadingClassName,
         className,
       )}

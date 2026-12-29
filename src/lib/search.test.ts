@@ -6,7 +6,7 @@ import lunrDe from 'lunr-languages/lunr.de.js'
 // @ts-ignore untyped module
 import lunrStemmerSupport from 'lunr-languages/lunr.stemmer.support.js'
 
-import { searchIndex, type LoadedIndex, type SearchDoc } from './search'
+import { type LoadedIndex, type SearchDoc, searchIndex } from './search'
 import { foldUmlauts, withUmlautTransliteration } from './searchGerman'
 
 lunrStemmerSupport(lunr)

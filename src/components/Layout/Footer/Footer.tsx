@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
                         >
                           <Link
                             href={`${menuItems[key]}${menuItemsWithChildren[key][childKey]}`}
-                            className={clsx(' !text-sm')}
+                            className={clsx('!text-sm')}
                           >
                             {childKey}
                           </Link>

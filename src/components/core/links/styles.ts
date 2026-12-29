@@ -35,7 +35,7 @@ export const whiteButtonStyles = clsx(
   buttonBase,
   whiteButtonBase,
   'enabled:active:border-0 enabled:active:ring-2 enabled:active:ring-purple-600', // activeStyleForButtonElement
-  'enabled:hover:-translate-y-0.5 transition-all duration-200 enabled:hover:shadow-lg', // hoverStyleForButtonElement
+  'transition-all duration-200 enabled:hover:-translate-y-0.5 enabled:hover:shadow-lg', // hoverStyleForButtonElement
 )
 
 // BUTTON BLACK  (black/white text)
@@ -43,14 +43,14 @@ const blackButtonBase = 'text-white bg-black px-2'
 const blackButtonStylesForLinkElement = clsx(
   buttonBase,
   blackButtonBase,
-  'active:hover:ring-2 active:ring-purple-600', // hoverStyleForLinkElement
+  'active:ring-purple-600 active:hover:ring-2', // hoverStyleForLinkElement
   hoverTranslateClassNames, // activeStyleForLinkElement
 )
 export const blackButtonStyles = clsx(
   buttonBase,
   blackButtonBase,
   'enabled:active:border-0 enabled:active:ring-2 enabled:active:ring-purple-600', // hoverStyleForButtonElement
-  'enabled:hover:-translate-y-0.5 transition-all duration-200 enabled:hover:shadow-lg', // activeStyleForButtonElement
+  'transition-all duration-200 enabled:hover:-translate-y-0.5 enabled:hover:shadow-lg', // activeStyleForButtonElement
 )
 
 export const selectLinkStyle = (button: LinkProps['button'], className?: string) => {

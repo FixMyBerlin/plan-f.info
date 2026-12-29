@@ -14,7 +14,7 @@ export const AwardWinnerCard: React.FC<Props> = ({ children, title, media, class
   return (
     <div className={className}>
       <FoldOut
-        className="prose-h3:mb-0 prose-h3:mt-0 prose-h3:md:mb-0 prose-h3:md:mt-0"
+        className="prose-h3:mt-0 prose-h3:mb-0 prose-h3:md:mt-0 prose-h3:md:mb-0"
         headline={<h3>{title}</h3>}
       >
         <>

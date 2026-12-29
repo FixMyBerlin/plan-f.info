@@ -8,8 +8,7 @@ import { Content, Hero } from '~/components/Layout'
 import { Section } from '~/components/Layout/Section'
 import { allQuestions, questionBlocks } from '~/components/PlanFCheck'
 import { QuestionItem } from '~/components/PlanFCheck/Question'
-import { P } from '~/components/Text'
-import { H2 } from '~/components/Text'
+import { H2, P } from '~/components/Text'
 
 const initialState = [...Array(allQuestions.length)].map(() => null)
 
@@ -67,7 +66,7 @@ export const Fragebogen: React.FC = () => {
         <Section>
           <Content>
             <button
-              className={clsx('flex items-center gap-2 mt-8 md:mt-20', blackButtonStyles)}
+              className={clsx('mt-8 flex items-center gap-2 md:mt-20', blackButtonStyles)}
               type="button"
               onClick={handleSubmit}
             >

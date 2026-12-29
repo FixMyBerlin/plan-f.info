@@ -62,7 +62,7 @@ export const CommunityEntriesSection: React.FC<Props> = ({ communityEntries }) =
                   )}
                 </p>
                 <Prose
-                  className="prose-p:leading-normal line-clamp-4"
+                  className="line-clamp-4 prose-p:leading-normal"
                   markdownHTML={entry.descriptionHTML}
                 />
                 {entry.image?.copyright && (

@@ -3,7 +3,7 @@ import type { ImageMetadata } from 'astro'
 import clsx from 'clsx'
 import React from 'react'
 
-import { CEO, FoldOut, Profile, ProfileGrid, fotos, jury } from '~/components/AwardPage'
+import { CEO, FoldOut, fotos, jury, Profile, ProfileGrid } from '~/components/AwardPage'
 import { AwardWinnerCard } from '~/components/AwardPage/AwardWinnerCard/AwardWinnerCard'
 import SendCommunityEntryLink from '~/components/CommunityEntries/SendCommunityEntryLink'
 import { planfProseClasses } from '~/components/core/articleProseClasses'

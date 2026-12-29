@@ -40,7 +40,7 @@ export const Breadcrumbs: React.FC<Props> = ({ names = [], prefix = './' }) => {
             <div className="flex items-center gap-2">
               <div
                 className={clsx(
-                  'h-4 w-[4px] ',
+                  'h-4 w-[4px]',
                   // the current breadcrumb has a lighter color
                   isLastItem(i) ? 'bg-white/40' : wikiColorsArray[i],
                 )}

@@ -30,7 +30,7 @@ export const QuestionItem: React.FC<Props> = ({
       className={clsx(
         className,
         'py-10 md:py-16',
-        'mt-4 group hover:bg-white hover:shadow-xl rounded-b-none',
+        'group mt-4 rounded-b-none hover:bg-white hover:shadow-xl',
       )}
     >
       <Content>
@@ -56,7 +56,7 @@ export const QuestionItem: React.FC<Props> = ({
                 key={option.text}
                 value={i}
                 className={clsx(
-                  'flex items-center justify-center rounded-md px-4 py-3 text-sm font-semibold sm:flex-1 hover:cursor-pointer',
+                  'flex items-center justify-center rounded-md px-4 py-3 text-sm font-semibold hover:cursor-pointer sm:flex-1',
                   'data-checked:bg-purple-200 data-checked:hover:bg-purple-300',
                   'data-focus:ring-2 data-focus:ring-purple-300 data-focus:ring-offset-2',
                   'not-data-checked:bg-white not-data-checked:text-gray-900 not-data-checked:ring-1 not-data-checked:ring-gray-300 not-data-checked:ring-inset not-data-checked:hover:bg-gray-100',
