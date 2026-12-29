@@ -1,10 +1,82 @@
-# Require packages to be published at least 5 days before install (supply-chain posture).
-# Mirrors rsv-info.
-[install]
-minimumReleaseAge = 432000
+# `bun fmt` cannot format Astro files, they stay unformatted
+# @see https://bun.com/docs/format
+[fmt]
+# A union type that does not fit behind the `=` gets one line per member. The default flavor puts all members
+# on the next line instead when they fit there.
+flavor = "oxfmt"
+printWidth = 100
+semi = false
+singleQuote = true
+sortPackageJson = true
+sortImports = true
+sortTailwindcss = { stylesheet = "./src/styles/global.css", functions = ["clsx"] }
+# `src/content`: written by Keystatic, the CMS and the formatter must not fight
+ignorePatterns = ["public/**", "src/content/**", "**/*.md"]
 
-# Global virtual store — requires isolated linker. Reinstall after changing: rm -rf node_modules && bun install
-# Vite dev: server.fs.allow in astro.config.mjs (packages realpath into ~/.bun/install/cache/links/).
+[install]
+# 5 days
+# @see https://bun.com/docs/runtime/bunfig#install-minimumreleaseage
+minimumReleaseAge = 432000
+minimumReleaseAgeExcludes = ["@types/bun", "bun-types", "typescript", "@typescript/typescript-*"]
+# Reinstall after changing these two: rm -rf node_modules && bun install
 # @see https://bun.com/docs/pm/global-store
 linker = "isolated"
 globalStore = true
+
+# Runs tools with a Node shebang (Astro, Playwright) on Bun in every `bun run <script>`.
+# `bunx` ignores this setting and needs the flag: `bunx --bun astro`.
+[run]
+bun = true
+
+# Unit tests only, `tests/visual` is Playwright
+[test]
+root = "src"
+
+# Covers JS and TS. Astro files are checked by `astro check`, `bun lint` cannot read them.
+# `bun lint --doctor` shows which rules run.
+# @see https://bun.com/docs/lint
+[lint]
+ignorePatterns = ["public/**"]
+
+# Bun's defaults leave out the React Compiler rules (`react-hooks/purity`, …), which are in this category
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+
+[lint.rules]
+"react/react-in-jsx-scope" = "off"
+"import/no-unassigned-import" = ["warn", { allow = ["**/*.css"] }]
+"no-underscore-dangle" = ["warn", { allow = ["_paq"] }]
+"react/unsupported-syntax" = "error"
+"typescript/no-base-to-string" = "off" # old findings, not looked at yet
+"react-hooks/exhaustive-effect-dependencies" = "warn"
+"no-undef" = "off" # `bun check` finds these
+# On in Bun's defaults, but not part of our rules
+"typescript/switch-exhaustiveness-check" = "off"
+"typescript/no-explicit-any" = "off"
+"typescript/no-floating-promises" = "off"
+"typescript/no-unnecessary-boolean-literal-compare" = "off"
+"typescript/no-unnecessary-template-expression" = "off"
+"typescript/no-unnecessary-type-assertion" = "off"
+"typescript/no-unnecessary-type-conversion" = "off"
+"typescript/no-unsafe-type-assertion" = "off"
+"typescript/no-useless-default-assignment" = "off"
+"typescript/restrict-template-expressions" = "off"
+"no-useless-assignment" = "off"
+"promise/always-return" = "off"
+"unicorn/consistent-function-scoping" = "off"
+"unicorn/no-array-sort" = "off"
+"unicorn/require-module-specifiers" = "off"
+"typescript/ban-ts-comment" = [
+  "error",
+  { "ts-ignore" = "allow-with-description", "ts-expect-error" = "allow-with-description" },
+]
+# Allow bare `_` (the default ignores `_foo` but not `_`)
+"no-unused-vars" = [
+  "warn",
+  { argsIgnorePattern = "^_", varsIgnorePattern = "^_", destructuredArrayIgnorePattern = "^_", caughtErrorsIgnorePattern = "^_" },
+]
+
+[[lint.overrides]]
+files = ["src/components/PlanFCheck/PlanFCheckResultPage.tsx"]
+rules = { "react-hooks/set-state-in-effect" = "off" }
